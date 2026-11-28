@@ -15,7 +15,7 @@ type Config struct {
 }
 
 func LoadEnv() *Config {
-	if err := godotenv.Load(); err != nil && errors.Is(err, os.ErrNotExist) {
+	if err := godotenv.Load(); err != nil && !errors.Is(err, os.ErrNotExist) {
 		log.Fatal(err)
 	}
 	cfg := &Config{
