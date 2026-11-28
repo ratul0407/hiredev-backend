@@ -1,6 +1,7 @@
 package config
 
 import (
+	"errors"
 	"fmt"
 	"log"
 	"os"
@@ -14,9 +15,8 @@ type Config struct {
 }
 
 func LoadEnv() *Config {
-	err := godotenv.Load()
-	if err != nil {
-		log.Fatal("error loading .env files")
+	if err := godotenv.Load(); err != nil && errors.Is(err, os.ErrNotExist) {
+		log.Fatal(err)
 	}
 	cfg := &Config{
 		Port:        GetEnv("PORT"),
