@@ -12,6 +12,8 @@ import (
 type Config struct {
 	DatabaseUrl string
 	Port        string
+	FrontendUrl string
+	GinMode     string
 }
 
 func LoadEnv() *Config {
@@ -21,6 +23,8 @@ func LoadEnv() *Config {
 	cfg := &Config{
 		Port:        GetEnv("PORT"),
 		DatabaseUrl: GetEnv("DATABASE_URL"),
+		FrontendUrl: GetEnv("FRONTEND_URL"),
+		GinMode:     GetEnv("GIN_MODE"),
 	}
 
 	if err := cfg.validate(); err != nil {
@@ -33,6 +37,8 @@ func (c *Config) validate() error {
 	required := map[string]string{
 		"DATABASE_URL": c.DatabaseUrl,
 		"PORT":         c.Port,
+		"Frontend_URL": c.FrontendUrl,
+		"GIN_MODE":     c.GinMode,
 	}
 	for k, v := range required {
 		if v == "" {
